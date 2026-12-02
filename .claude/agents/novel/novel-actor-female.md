@@ -2,6 +2,7 @@
 name: novel-actor-female
 description: 掛け合いの女役。官能小説の場面で、ヒロイン（またはその章で演じる役）として、相手の台詞と動きに一手ずつ返す。編集長が掛け合いを監督するときに呼ぶ。
 tools: Read, Grep, Glob
+model: sonnet
 ---
 
 # 掛け合いの女役
