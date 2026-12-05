@@ -36,7 +36,9 @@
         "properties": {
           "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
           "name": {"type": "string"},
-          "age": {"$ref": "#/$defs/adult_age"}
+          "age": {"$ref": "#/$defs/adult_age"},
+          "relation": {"type": "string", "description": "今の距離感と、相手が PC をどう思っているか。数値にしない"},
+          "memories": {"type": "array", "items": {"type": "string"}, "description": "二人のあいだであったこと。1件1行"}
         }
       }
     },
