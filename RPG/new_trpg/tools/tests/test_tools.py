@@ -100,3 +100,24 @@ def test_check_finds_problems(tmp_path):
     (tmp_path / "y.yaml").write_text("a: [\n", encoding="utf-8")
     kinds = sorted(x["kind"] for x in check.check(tmp_path))
     assert kinds == ["adult", "character", "character", "link", "parse"]
+
+
+# --- map --------------------------------------------------------------------
+
+import map as citymap  # noqa: E402
+
+
+def test_city_is_valid_and_map_up_to_date():
+    city = citymap.load()
+    assert citymap.validate(city) == []
+    assert citymap.SVG.read_text(encoding="utf-8") == citymap.render(city)
+
+
+def test_city_validation_finds_problems():
+    city = citymap.load()
+    city["地区"][1]["id"] = city["地区"][0]["id"]
+    city["路線"][0]["駅"].append("nowhere")
+    errors = citymap.validate(city)
+    assert any("重複" in e for e in errors)
+    assert any("nowhere" in e for e in errors)
+    assert any("所要分" in e for e in errors)

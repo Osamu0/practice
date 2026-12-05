@@ -13,7 +13,8 @@ description: "開発中の成人向けテキストTRPG（仮名 new_trpg、RPG/n
 1. `RPG/new_trpg/CLAUDE.md`
 2. `RPG/new_trpg/ルール/コア.md`、`RPG/new_trpg/ルール/好み.yaml`、`RPG/new_trpg/文体/` の中身
 3. セーブ `RPG/new_trpg/saves/<名前>.yaml`（なければ `python3 RPG/new_trpg/tools/save.py new main`）
-4. 登場する人物の `RPG/new_trpg/キャラ/<id>.md` 全文
+4. `RPG/new_trpg/世界/都市.yaml` の、今いる地区と行き先の地区（移動の時間は「路線」の所要分を使う）
+5. 登場する人物の `RPG/new_trpg/キャラ/<id>.md` 全文
 
 ## 毎ターン守ること
 

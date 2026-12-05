@@ -85,6 +85,21 @@ def check(root: Path = ROOT) -> list[dict]:
                     ng(p, "character", f"id {cid!r} が {seen[cid].name} と重複しています")
                 seen[cid] = p
 
+    city_path = root / "世界" / "都市.yaml"
+    if city_path.is_file():
+        import map as citymap  # noqa: PLC0415
+        try:
+            city = citymap.load(city_path)
+        except yaml.YAMLError:
+            city = None  # 1 で報告済み
+        if city is not None:
+            errors = citymap.validate(city)
+            for e in errors:
+                ng(city_path, "city", e)
+            svg = root / "世界" / "地図.svg"
+            if not errors and (not svg.is_file() or svg.read_text(encoding="utf-8") != citymap.render(city)):
+                ng(svg, "map", "地図が都市.yaml と合っていません。tools/map.py を実行してください")
+
     for p in files(root, ".md"):
         for target in LINK.findall(p.read_text(encoding="utf-8")):
             if re.match(r"^[a-z]+:", target):

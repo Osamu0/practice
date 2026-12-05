@@ -8,7 +8,7 @@
 |---|---|---|
 | `設計/` | 企画メモ、決定台帳、検討の跡 | 作る人だけ。GM はプレイ中に読まない |
 | `ルール/` | GM が従うルール（判定、進行、数値）。`コア.md` が入口 | GM が毎回読む |
-| `世界/` | 舞台、場所、勢力、出来事 | 場面に合う分だけ |
+| `世界/` | 舞台。`都市.yaml` が地区・場所・路線の正本、`地図.svg` はそこから作る（手で直さない） | 場面に合う地区だけ |
 | `キャラ/` | 人物1人1ファイル。先頭の YAML に id・名前・年齢 | 登場する人物だけ |
 | `文体/` | 地の文・台詞・成人向け場面の書き方 | GM が毎回読む |
 | `データ/` | 表引き用の YAML（遭遇表、イベント表など） | ツールと GM |
@@ -31,6 +31,8 @@
 python3 RPG/new_trpg/tools/check.py
 # ツールのテスト
 python3 -m pytest RPG/new_trpg/tools/tests -q
+# 地図（世界/都市.yaml を直したら毎回）
+python3 RPG/new_trpg/tools/map.py
 # ダイス（--log で記録を残す）
 python3 RPG/new_trpg/tools/dice.py 2d6+1 --log RPG/new_trpg/saves/main.dice.jsonl --note "何の判定か"
 # セーブ
