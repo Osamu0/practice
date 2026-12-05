@@ -7,7 +7,7 @@ CLAUDE.md          … このファイル（いつも読まれる）
 .claude/agents/    … エージェント。game/（ゲーム開発85人）と novel/（小説の執筆チーム11人）
 小説/              … 小説の作品、キャラクター図鑑、文体の調べもの。小説用のスキルは 小説/.claude/skills/
 ゲーム/            … ゲーム開発のプロジェクト。ゲーム開発のスキルは ゲーム/.claude/skills/
-RPG/               … マチャダン スペード（RPG/machadan_spade/）。スキルは RPG/.claude/skills/
+RPG/               … マチャダン スペード（RPG/machadan_spade/）と新作TRPG（RPG/new_trpg/）。スキルは RPG/.claude/skills/
 共通/              … 作品をまたいで使うもの（汎用なりきりプロンプト）
 ```
 
@@ -20,6 +20,7 @@ RPG/               … マチャダン スペード（RPG/machadan_spade/）。�
 | 小説の企画・設定・プロット・本文・校閲、キャラクター図鑑 | `小説/CLAUDE.md` |
 | ゲームを作る・企画する・仕様・実装・テスト・リリース | `ゲーム/CLAUDE.md` |
 | マチャダン（起動、続き、セットアップ、修復、検査） | `RPG/CLAUDE.md` |
+| 新作TRPG（new_trpg）の設計・ルール・テストプレイ | `RPG/CLAUDE.md` → `RPG/new_trpg/CLAUDE.md` |
 
 新しい作品やゲームは、ブランチではなく、上のフォルダの中に新しいフォルダを作って入れる。
 

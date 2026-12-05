@@ -1,0 +1,14 @@
+format: new_trpg_save_v1
+rev: 0
+updated_at: null
+campaign:
+  title: 未定
+  day: 1
+  scene: 導入
+pc:
+  name: 未定
+  age: 20
+  stats: {}
+characters: []
+flags: {}
+log: []

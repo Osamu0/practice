@@ -1,9 +1,11 @@
-# RPG（マチャダン スペード）
+# RPG（Claude が GM をするテキストRPG）
 
 ## 中身
 
 - `machadan_spade/` … マチャダン スペード Muse版の本体とセーブ
 - `.claude/skills/machadan-gm`、`.claude/skills/machadan-doctor` … 進行と検査・修復のスキル
+- `new_trpg/` … 開発中の新作の成人向けTRPG（仮名、マチャダンとは無関係）。作業の前に `new_trpg/CLAUDE.md` を読む
+- `.claude/skills/new-trpg-gm` … 新作のテストプレイ用GMスキル
 
 ## 決め
 
