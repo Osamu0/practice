@@ -26,58 +26,59 @@
 <rect x="686.0" y="439.0" width="38" height="22" rx="11" fill="#fff" stroke="#d0802c" stroke-width="2"/>
 <text x="705.0" y="455.0" text-anchor="middle" font-size="12" fill="#333">15分</text>
 <g id="yoimachi">
-<rect x="162.0" y="177.0" width="196" height="146" rx="14" fill="#fffdf8" stroke="#4a4540" stroke-width="2"/>
-<text x="260" y="205.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#2a2622">宵町</text>
-<text x="260" y="224.0" text-anchor="middle" font-size="12" fill="#7a6f64">歓楽街</text>
-<text x="176.0" y="247.0" font-size="12.5" fill="#3b3631">・宵町一番街のアーチ</text>
-<text x="176.0" y="265.0" font-size="12.5" fill="#3b3631">・裏通りの飲み屋横丁</text>
-<text x="176.0" y="283.0" font-size="12.5" fill="#3b3631">・雑居ビルのラウンジ</text>
-<text x="176.0" y="301.0" font-size="12.5" fill="#3b3631">・坂の上のホテル街</text>
+<rect x="162.0" y="168.0" width="196" height="164" rx="14" fill="#fffdf8" stroke="#4a4540" stroke-width="2"/>
+<text x="260" y="196.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#2a2622">宵町</text>
+<text x="260" y="215.0" text-anchor="middle" font-size="12" fill="#7a6f64">歓楽街</text>
+<text x="176.0" y="238.0" font-size="12.5" fill="#3b3631">・宵町一番街のアーチ</text>
+<text x="176.0" y="256.0" font-size="12.5" fill="#3b3631">・裏通りの飲み屋横丁</text>
+<text x="176.0" y="274.0" font-size="12.5" fill="#3b3631">・雑居ビルのラウンジ</text>
+<text x="176.0" y="292.0" font-size="12.5" fill="#3b3631">・坂の上のホテル街</text>
 </g>
 <g id="narusawa">
-<rect x="142.0" y="427.0" width="196" height="146" rx="14" fill="#fffdf8" stroke="#4a4540" stroke-width="2"/>
-<text x="240" y="455.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#2a2622">鳴沢</text>
-<text x="240" y="474.0" text-anchor="middle" font-size="12" fill="#7a6f64">若者の街</text>
-<text x="156.0" y="497.0" font-size="12.5" fill="#3b3631">・鳴沢スクランブル</text>
-<text x="156.0" y="515.0" font-size="12.5" fill="#3b3631">・鳴沢学院大学</text>
-<text x="156.0" y="533.0" font-size="12.5" fill="#3b3631">・地下クラブ「深海」</text>
-<text x="156.0" y="551.0" font-size="12.5" fill="#3b3631">・裏路地のカフェ</text>
+<rect x="142.0" y="418.0" width="196" height="164" rx="14" fill="#fffdf8" stroke="#4a4540" stroke-width="2"/>
+<text x="240" y="446.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#2a2622">鳴沢</text>
+<text x="240" y="465.0" text-anchor="middle" font-size="12" fill="#7a6f64">若者の街</text>
+<text x="156.0" y="488.0" font-size="12.5" fill="#3b3631">・鳴沢スクランブル</text>
+<text x="156.0" y="506.0" font-size="12.5" fill="#3b3631">・鳴沢学院大学</text>
+<text x="156.0" y="524.0" font-size="12.5" fill="#3b3631">・地下クラブ「深海」</text>
+<text x="156.0" y="542.0" font-size="12.5" fill="#3b3631">・裏路地のカフェ</text>
 </g>
 <g id="kasumigaoka">
-<rect x="462.0" y="247.0" width="196" height="146" rx="14" fill="#fffdf8" stroke="#4a4540" stroke-width="2"/>
-<text x="560" y="275.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#2a2622">霞ヶ丘</text>
-<text x="560" y="294.0" text-anchor="middle" font-size="12" fill="#7a6f64">オフィス街</text>
-<text x="476.0" y="317.0" font-size="12.5" fill="#3b3631">・新都中央駅</text>
-<text x="476.0" y="335.0" font-size="12.5" fill="#3b3631">・霞ヶ丘タワー</text>
-<text x="476.0" y="353.0" font-size="12.5" fill="#3b3631">・外資系ホテルの最上階バー</text>
-<text x="476.0" y="371.0" font-size="12.5" fill="#3b3631">・濠端の公園</text>
+<rect x="462.0" y="238.0" width="196" height="164" rx="14" fill="#fffdf8" stroke="#4a4540" stroke-width="2"/>
+<text x="560" y="266.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#2a2622">霞ヶ丘</text>
+<text x="560" y="285.0" text-anchor="middle" font-size="12" fill="#7a6f64">オフィス街</text>
+<text x="476.0" y="308.0" font-size="12.5" font-weight="bold" fill="#c0392b">★アトリエ・ルクス</text>
+<text x="476.0" y="326.0" font-size="12.5" fill="#3b3631">・新都中央駅</text>
+<text x="476.0" y="344.0" font-size="12.5" fill="#3b3631">・霞ヶ丘タワー</text>
+<text x="476.0" y="362.0" font-size="12.5" fill="#3b3631">・外資系ホテルの最上階バー</text>
+<text x="476.0" y="380.0" font-size="12.5" fill="#3b3631">・濠端の公園</text>
 </g>
 <g id="shirasagidai">
-<rect x="382.0" y="487.0" width="196" height="146" rx="14" fill="#fffdf8" stroke="#4a4540" stroke-width="2"/>
-<text x="480" y="515.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#2a2622">白鷺台</text>
-<text x="480" y="534.0" text-anchor="middle" font-size="12" fill="#7a6f64">高級住宅街</text>
-<text x="396.0" y="557.0" font-size="12.5" fill="#3b3631">・白鷺台レジデンス</text>
-<text x="396.0" y="575.0" font-size="12.5" fill="#3b3631">・会員制サロン</text>
-<text x="396.0" y="593.0" font-size="12.5" fill="#3b3631">・坂の上の洋館</text>
-<text x="396.0" y="611.0" font-size="12.5" fill="#3b3631">・大使館通り</text>
+<rect x="382.0" y="478.0" width="196" height="164" rx="14" fill="#fffdf8" stroke="#4a4540" stroke-width="2"/>
+<text x="480" y="506.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#2a2622">白鷺台</text>
+<text x="480" y="525.0" text-anchor="middle" font-size="12" fill="#7a6f64">高級住宅街</text>
+<text x="396.0" y="548.0" font-size="12.5" fill="#3b3631">・白鷺台レジデンス</text>
+<text x="396.0" y="566.0" font-size="12.5" fill="#3b3631">・会員制サロン</text>
+<text x="396.0" y="584.0" font-size="12.5" fill="#3b3631">・坂の上の洋館</text>
+<text x="396.0" y="602.0" font-size="12.5" fill="#3b3631">・大使館通り</text>
 </g>
 <g id="furukawacho">
-<rect x="722.0" y="97.0" width="196" height="146" rx="14" fill="#fffdf8" stroke="#4a4540" stroke-width="2"/>
-<text x="820" y="125.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#2a2622">古川町</text>
-<text x="820" y="144.0" text-anchor="middle" font-size="12" fill="#7a6f64">下町</text>
-<text x="736.0" y="167.0" font-size="12.5" fill="#3b3631">・古川銀座商店街</text>
-<text x="736.0" y="185.0" font-size="12.5" fill="#3b3631">・銭湯「松の湯」</text>
-<text x="736.0" y="203.0" font-size="12.5" fill="#3b3631">・古川観音</text>
-<text x="736.0" y="221.0" font-size="12.5" fill="#3b3631">・路地裏のアパート</text>
+<rect x="722.0" y="88.0" width="196" height="164" rx="14" fill="#fffdf8" stroke="#4a4540" stroke-width="2"/>
+<text x="820" y="116.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#2a2622">古川町</text>
+<text x="820" y="135.0" text-anchor="middle" font-size="12" fill="#7a6f64">下町</text>
+<text x="736.0" y="158.0" font-size="12.5" fill="#3b3631">・古川銀座商店街</text>
+<text x="736.0" y="176.0" font-size="12.5" fill="#3b3631">・銭湯「松の湯」</text>
+<text x="736.0" y="194.0" font-size="12.5" fill="#3b3631">・古川観音</text>
+<text x="736.0" y="212.0" font-size="12.5" fill="#3b3631">・路地裏のアパート</text>
 </g>
 <g id="shiomi">
-<rect x="752.0" y="507.0" width="196" height="146" rx="14" fill="#fffdf8" stroke="#4a4540" stroke-width="2"/>
-<text x="850" y="535.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#2a2622">潮見</text>
-<text x="850" y="554.0" text-anchor="middle" font-size="12" fill="#7a6f64">湾岸の埋立地</text>
-<text x="766.0" y="577.0" font-size="12.5" fill="#3b3631">・潮見の大観覧車</text>
-<text x="766.0" y="595.0" font-size="12.5" fill="#3b3631">・ベイサイドホテル</text>
-<text x="766.0" y="613.0" font-size="12.5" fill="#3b3631">・第三埠頭の倉庫街</text>
-<text x="766.0" y="631.0" font-size="12.5" fill="#3b3631">・人工の砂浜</text>
+<rect x="752.0" y="498.0" width="196" height="164" rx="14" fill="#fffdf8" stroke="#4a4540" stroke-width="2"/>
+<text x="850" y="526.0" text-anchor="middle" font-size="21" font-weight="bold" fill="#2a2622">潮見</text>
+<text x="850" y="545.0" text-anchor="middle" font-size="12" fill="#7a6f64">湾岸の埋立地</text>
+<text x="766.0" y="568.0" font-size="12.5" fill="#3b3631">・潮見の大観覧車</text>
+<text x="766.0" y="586.0" font-size="12.5" fill="#3b3631">・ベイサイドホテル</text>
+<text x="766.0" y="604.0" font-size="12.5" fill="#3b3631">・第三埠頭の倉庫街</text>
+<text x="766.0" y="622.0" font-size="12.5" fill="#3b3631">・人工の砂浜</text>
 </g>
 <text x="30" y="46" font-size="28" font-weight="bold" fill="#2a2622">新都（しんと）</text>
 <text x="30" y="70" font-size="13" fill="#6a6058">眠らない街と古い路地が、電車一本でつながっている巨大都市。</text>
@@ -87,6 +88,7 @@
 <text x="72" y="651" font-size="13" fill="#333">東西線（地下鉄）</text>
 <line x1="30" y1="668" x2="62" y2="668" stroke="#d0802c" stroke-width="7" stroke-linecap="round"/>
 <text x="72" y="673" font-size="13" fill="#333">臨海線</text>
+<text x="30" y="598" font-size="13" font-weight="bold" fill="#c0392b">★ PC の拠点</text>
 <text x="960" y="50" text-anchor="middle" font-size="16" font-weight="bold" fill="#4a4540">N</text>
 <path d="M 960 56 L 953 78 L 960 72 L 967 78 Z" fill="#4a4540"/>
 </svg>

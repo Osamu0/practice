@@ -19,7 +19,7 @@ CITY = ROOT / "世界" / "都市.yaml"
 SVG = ROOT / "世界" / "地図.svg"
 
 W, H = 1000, 720
-BOX_W, BOX_H = 196, 146
+BOX_W, BOX_H = 196, 164
 
 
 def load(path: Path = CITY) -> dict:
@@ -118,8 +118,12 @@ def render(city: dict) -> str:
         out.append(f'<text x="{d["x"]}" y="{y0 + 47}" text-anchor="middle" font-size="12" '
                    f'fill="#7a6f64">{escape(d["種類"])}</text>')
         for i, s in enumerate(d["場所"][:5]):
-            out.append(f'<text x="{x0 + 14}" y="{y0 + 70 + i * 18}" font-size="12.5" '
-                       f'fill="#3b3631">・{escape(s["名前"])}</text>')
+            if s.get("拠点"):
+                out.append(f'<text x="{x0 + 14}" y="{y0 + 70 + i * 18}" font-size="12.5" '
+                           f'font-weight="bold" fill="#c0392b">★{escape(s["名前"])}</text>')
+            else:
+                out.append(f'<text x="{x0 + 14}" y="{y0 + 70 + i * 18}" font-size="12.5" '
+                           f'fill="#3b3631">・{escape(s["名前"])}</text>')
         out.append('</g>')
     # 凡例と題
     out.append(f'<text x="30" y="46" font-size="28" font-weight="bold" fill="#2a2622">'
@@ -131,6 +135,7 @@ def render(city: dict) -> str:
         out.append(f'<line x1="30" y1="{y}" x2="62" y2="{y}" stroke="{line["色"]}" stroke-width="7" '
                    'stroke-linecap="round"/>')
         out.append(f'<text x="72" y="{y + 5}" font-size="13" fill="#333">{escape(line["名前"])}</text>')
+    out.append(f'<text x="30" y="{ly - 26}" font-size="13" font-weight="bold" fill="#c0392b">★ PC の拠点</text>')
     out.append(f'<text x="{W - 40}" y="50" text-anchor="middle" font-size="16" font-weight="bold" '
                'fill="#4a4540">N</text>')
     out.append(f'<path d="M {W - 40} 56 L {W - 47} 78 L {W - 40} 72 L {W - 33} 78 Z" fill="#4a4540"/>')
