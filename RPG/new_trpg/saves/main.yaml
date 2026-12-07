@@ -1,0 +1,21 @@
+format: new_trpg_save_v2
+rev: 0
+updated_at: null
+stage: shinto_life
+campaign:
+  title: 新都・街の人（仮名）
+  day: 1
+  scene: 主人公を作る
+pc:
+  name: 未定
+  age: 20
+  stats: {}
+  profile:
+    仕事: 未定
+    住まいと職場: 未定
+    人柄と見た目: 未定
+    新都にいる理由: 未定
+now: ''
+characters: []
+flags: {}
+log: []
