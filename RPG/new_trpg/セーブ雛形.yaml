@@ -1,6 +1,7 @@
-format: new_trpg_save_v1
+format: new_trpg_save_v2
 rev: 0
 updated_at: null
+stage: 未定  # save.py new が --stage の値を入れる
 campaign:
   title: 未定
   day: 1

@@ -1,30 +1,78 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "new_trpg/save/v1",
-  "title": "new_trpg セーブ v1",
+  "$id": "new_trpg/save/v2",
+  "title": "new_trpg セーブ v2",
   "description": "ルールが固まるにつれて項目を足す。形を変えたら format を上げ、save.py に移行を書く。",
   "type": "object",
-  "required": ["format", "rev", "updated_at", "campaign", "pc", "characters", "flags", "log"],
+  "required": [
+    "format",
+    "rev",
+    "updated_at",
+    "stage",
+    "campaign",
+    "pc",
+    "characters",
+    "flags",
+    "log"
+  ],
   "properties": {
-    "format": {"const": "new_trpg_save_v1"},
-    "rev": {"type": "integer", "minimum": 0},
-    "updated_at": {"type": ["string", "null"]},
+    "format": {
+      "const": "new_trpg_save_v2"
+    },
+    "rev": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stage": {
+      "type": "string",
+      "minLength": 1,
+      "description": "遊んでいる舞台の id（舞台/<id>/）。舞台ごとに人物と世界が変わる"
+    },
     "campaign": {
       "type": "object",
-      "required": ["title", "day", "scene"],
+      "required": [
+        "title",
+        "day",
+        "scene"
+      ],
       "properties": {
-        "title": {"type": "string"},
-        "day": {"type": "integer", "minimum": 1},
-        "scene": {"type": "string"}
+        "title": {
+          "type": "string"
+        },
+        "day": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scene": {
+          "type": "string"
+        }
       }
     },
     "pc": {
       "type": "object",
-      "required": ["name", "age"],
+      "required": [
+        "name",
+        "age"
+      ],
       "properties": {
-        "name": {"type": "string"},
-        "age": {"$ref": "#/$defs/adult_age"},
-        "stats": {"type": "object", "additionalProperties": {"type": "number"}}
+        "name": {
+          "type": "string"
+        },
+        "age": {
+          "$ref": "#/$defs/adult_age"
+        },
+        "stats": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
       }
     },
     "characters": {
@@ -32,24 +80,51 @@
       "description": "登場した人物。成人のみ。",
       "items": {
         "type": "object",
-        "required": ["id", "name", "age"],
+        "required": [
+          "id",
+          "name",
+          "age"
+        ],
         "properties": {
-          "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
-          "name": {"type": "string"},
-          "age": {"$ref": "#/$defs/adult_age"},
-          "relation": {"type": "string", "description": "今の距離感と、相手が PC をどう思っているか。数値にしない"},
-          "memories": {"type": "array", "items": {"type": "string"}, "description": "二人のあいだであったこと。1件1行"}
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "age": {
+            "$ref": "#/$defs/adult_age"
+          },
+          "relation": {
+            "type": "string",
+            "description": "今の距離感と、相手が PC をどう思っているか。数値にしない"
+          },
+          "memories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "二人のあいだであったこと。1件1行"
+          }
         }
       }
     },
-    "flags": {"type": "object"},
+    "flags": {
+      "type": "object"
+    },
     "log": {
       "type": "array",
       "description": "あとで読み返す要点だけを短く残す。",
-      "items": {"type": "string"}
+      "items": {
+        "type": "string"
+      }
     }
   },
   "$defs": {
-    "adult_age": {"type": "integer", "minimum": 18}
+    "adult_age": {
+      "type": "integer",
+      "minimum": 18
+    }
   }
 }

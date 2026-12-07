@@ -7,9 +7,12 @@
 
 見ること:
   1. .yaml / .yml / .json がすべて読めるか
-  2. saves/*.yaml がセーブのスキーマに合うか
-  3. キャラ/*.md の先頭の YAML（--- で囲む）に id・名前・年齢があり、年齢が18以上か。id が重複していないか
-  4. .md の中の相対リンク [文字](パス) の行き先があるか
+  2. saves/*.yaml がセーブのスキーマに合い、stage の舞台があるか
+  3. 舞台/<id>/ に 舞台.md があるか（_ で始まる雛形は除く）
+  4. 舞台/<id>/キャラ/*.md の先頭の YAML（--- で囲む）に id・名前・年齢があり、年齢が18以上か。
+     id が舞台の中で重複していないか
+  5. 舞台/<id>/世界/都市.yaml があれば、その検査と、地図が最新か
+  6. .md の中の相対リンク [文字](パス) の行き先があるか
 """
 from __future__ import annotations
 
@@ -36,6 +39,52 @@ def files(root: Path, *suffixes: str):
             yield p
 
 
+def check_characters(chars: Path, ng) -> None:
+    seen: dict[str, Path] = {}
+    if not chars.is_dir():
+        return
+    for p in sorted(chars.glob("*.md")):
+        if p.name.startswith("_"):
+            continue  # _雛形.md など
+        m = FRONT.match(p.read_text(encoding="utf-8"))
+        if not m:
+            ng(p, "character", "先頭に --- で囲んだ YAML（id・名前・年齢）がありません")
+            continue
+        try:
+            meta = yaml.safe_load(m.group(1)) or {}
+        except yaml.YAMLError as e:
+            ng(p, "character", f"先頭の YAML が読めません: {str(e).splitlines()[0]}")
+            continue
+        for key in ("id", "名前", "年齢"):
+            if key not in meta:
+                ng(p, "character", f"{key} がありません")
+        age = meta.get("年齢")
+        if "年齢" in meta and not (isinstance(age, int) and not isinstance(age, bool) and age >= 18):
+            ng(p, "adult", f"年齢は18以上の整数にしてください（今: {age!r}）")
+        cid = meta.get("id")
+        if cid is not None:
+            if cid in seen:
+                ng(p, "character", f"id {cid!r} が {seen[cid].name} と重複しています")
+            seen[cid] = p
+
+
+def check_city(stage: Path, ng) -> None:
+    import map as citymap  # noqa: PLC0415
+    city_path = citymap.city_path(stage)
+    if not city_path.is_file():
+        return  # 地図のない舞台
+    try:
+        city = citymap.load(city_path)
+    except yaml.YAMLError:
+        return  # 1 で報告済み
+    errors = citymap.validate(city)
+    for e in errors:
+        ng(city_path, "city", e)
+    svg = citymap.svg_path(stage)
+    if not errors and (not svg.is_file() or svg.read_text(encoding="utf-8") != citymap.render(city)):
+        ng(svg, "map", "地図が都市.yaml と合っていません。tools/map.py を実行してください")
+
+
 def check(root: Path = ROOT) -> list[dict]:
     problems: list[dict] = []
 
@@ -49,56 +98,28 @@ def check(root: Path = ROOT) -> list[dict]:
         except Exception as e:  # noqa: BLE001
             ng(p, "parse", str(e).splitlines()[0])
 
+    stage_root = root / "舞台"
+    stages = [d for d in sorted(stage_root.iterdir()) if d.is_dir() and not d.name.startswith((".", "_"))] \
+        if stage_root.is_dir() else []
+
     saves = root / "saves"
     if saves.is_dir():
         for p in sorted(saves.glob("*.yaml")):
             try:
-                for e in validate(yaml.safe_load(p.read_text(encoding="utf-8"))):
-                    ng(p, "save", e)
+                data = yaml.safe_load(p.read_text(encoding="utf-8"))
             except yaml.YAMLError:
-                pass  # 1 で報告済み
+                continue  # 1 で報告済み
+            for e in validate(data):
+                ng(p, "save", e)
+            stage = data.get("stage") if isinstance(data, dict) else None
+            if isinstance(stage, str) and stage not in {d.name for d in stages}:
+                ng(p, "save", f"stage {stage!r} という舞台がありません（舞台/{stage}/）")
 
-    seen: dict[str, Path] = {}
-    chars = root / "キャラ"
-    if chars.is_dir():
-        for p in sorted(chars.glob("*.md")):
-            if p.name.startswith("_"):
-                continue  # _雛形.md など
-            m = FRONT.match(p.read_text(encoding="utf-8"))
-            if not m:
-                ng(p, "character", "先頭に --- で囲んだ YAML（id・名前・年齢）がありません")
-                continue
-            try:
-                meta = yaml.safe_load(m.group(1)) or {}
-            except yaml.YAMLError as e:
-                ng(p, "character", f"先頭の YAML が読めません: {str(e).splitlines()[0]}")
-                continue
-            for key in ("id", "名前", "年齢"):
-                if key not in meta:
-                    ng(p, "character", f"{key} がありません")
-            age = meta.get("年齢")
-            if "年齢" in meta and not (isinstance(age, int) and not isinstance(age, bool) and age >= 18):
-                ng(p, "adult", f"年齢は18以上の整数にしてください（今: {age!r}）")
-            cid = meta.get("id")
-            if cid is not None:
-                if cid in seen:
-                    ng(p, "character", f"id {cid!r} が {seen[cid].name} と重複しています")
-                seen[cid] = p
-
-    city_path = root / "世界" / "都市.yaml"
-    if city_path.is_file():
-        import map as citymap  # noqa: PLC0415
-        try:
-            city = citymap.load(city_path)
-        except yaml.YAMLError:
-            city = None  # 1 で報告済み
-        if city is not None:
-            errors = citymap.validate(city)
-            for e in errors:
-                ng(city_path, "city", e)
-            svg = root / "世界" / "地図.svg"
-            if not errors and (not svg.is_file() or svg.read_text(encoding="utf-8") != citymap.render(city)):
-                ng(svg, "map", "地図が都市.yaml と合っていません。tools/map.py を実行してください")
+    for stage in stages:
+        if not (stage / "舞台.md").is_file():
+            ng(stage, "stage", "舞台.md がありません（舞台/_雛形/舞台.md を写して作る）")
+        check_characters(stage / "キャラ", ng)
+        check_city(stage, ng)
 
     for p in files(root, ".md"):
         for target in LINK.findall(p.read_text(encoding="utf-8")):

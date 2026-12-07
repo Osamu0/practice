@@ -4,7 +4,7 @@
 
 - `machadan_spade/` … マチャダン スペード Muse版の本体とセーブ
 - `.claude/skills/machadan-gm`、`.claude/skills/machadan-doctor` … 進行と検査・修復のスキル
-- `new_trpg/` … 開発中の新作の成人向けTRPG（仮名、マチャダンとは無関係）。作業の前に `new_trpg/CLAUDE.md` を読む
+- `new_trpg/` … 開発中の新作の成人向けTRPG（仮名、マチャダンとは無関係）。舞台（世界・人物）を差し替えて遊べる器で、舞台は `new_trpg/舞台/<id>/`。作業の前に `new_trpg/CLAUDE.md` を読む
 - `.claude/skills/new-trpg-gm` … 新作のテストプレイ用GMスキル
 
 ## 決め

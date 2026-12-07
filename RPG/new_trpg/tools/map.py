@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""世界/都市.yaml から地図（世界/地図.svg）を作る。都市のデータを直したら毎回実行する。
+"""舞台の 世界/都市.yaml から地図（世界/地図.svg）を作る。都市のデータを直したら毎回実行する。
+
+都市.yaml を持たない舞台（地図のない舞台）は飛ばす。
 
 使い方（リポジトリの一番上で実行）:
-  python3 RPG/new_trpg/tools/map.py           # 地図を書き出す
-  python3 RPG/new_trpg/tools/map.py --check   # データの検査と、地図が最新かの確認だけ
+  python3 RPG/new_trpg/tools/map.py                 # すべての舞台の地図を書き出す
+  python3 RPG/new_trpg/tools/map.py shinto          # 舞台 shinto だけ
+  python3 RPG/new_trpg/tools/map.py --check         # データの検査と、地図が最新かの確認だけ
 """
 from __future__ import annotations
 
@@ -15,14 +18,29 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-CITY = ROOT / "世界" / "都市.yaml"
-SVG = ROOT / "世界" / "地図.svg"
+STAGES = ROOT / "舞台"
+
+
+def city_path(stage_dir: Path) -> Path:
+    return stage_dir / "世界" / "都市.yaml"
+
+
+def svg_path(stage_dir: Path) -> Path:
+    return stage_dir / "世界" / "地図.svg"
+
+
+def stages_with_city(stages: Path = STAGES) -> list[Path]:
+    """都市.yaml を持つ舞台のフォルダ（_ で始まる雛形は除く）。"""
+    if not stages.is_dir():
+        return []
+    return [d for d in sorted(stages.iterdir())
+            if d.is_dir() and not d.name.startswith((".", "_")) and city_path(d).is_file()]
 
 W, H = 1000, 720
 BOX_W, BOX_H = 196, 164
 
 
-def load(path: Path = CITY) -> dict:
+def load(path: Path) -> dict:
     return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
@@ -145,24 +163,38 @@ def render(city: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("stages", nargs="*", help="舞台の id（省略するとすべて）")
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    city = load()
-    errors = validate(city)
-    for e in errors:
-        print(f"NG {e}", file=sys.stderr)
-    if errors:
-        return 1
-    svg = render(city)
-    if args.check:
-        if not SVG.exists() or SVG.read_text(encoding="utf-8") != svg:
-            print("NG 地図が都市.yaml と合っていません。tools/map.py を実行してください", file=sys.stderr)
-            return 1
-        print("OK 地図は最新です")
-        return 0
-    SVG.write_text(svg, encoding="utf-8")
-    print(f"書き出しました: {SVG}")
-    return 0
+    if args.stages:
+        dirs = [STAGES / s for s in args.stages]
+        for d in dirs:
+            if not city_path(d).is_file():
+                print(f"NG 舞台 {d.name} に 世界/都市.yaml がありません", file=sys.stderr)
+                return 1
+    else:
+        dirs = stages_with_city()
+    rc = 0
+    for d in dirs:
+        city = load(city_path(d))
+        errors = validate(city)
+        for e in errors:
+            print(f"NG [{d.name}] {e}", file=sys.stderr)
+        if errors:
+            rc = 1
+            continue
+        svg = render(city)
+        out = svg_path(d)
+        if args.check:
+            if not out.exists() or out.read_text(encoding="utf-8") != svg:
+                print(f"NG [{d.name}] 地図が都市.yaml と合っていません。tools/map.py を実行してください", file=sys.stderr)
+                rc = 1
+            else:
+                print(f"OK [{d.name}] 地図は最新です")
+            continue
+        out.write_text(svg, encoding="utf-8")
+        print(f"書き出しました: {out}")
+    return rc
 
 
 if __name__ == "__main__":
