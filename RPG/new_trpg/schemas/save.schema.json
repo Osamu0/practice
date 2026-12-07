@@ -72,6 +72,13 @@
           "additionalProperties": {
             "type": "number"
           }
+        },
+        "profile": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "プレイヤーと作った主人公の設定（仕事、人柄、見た目など）。項目は舞台が決める"
         }
       }
     },

@@ -1,0 +1,11 @@
+# save.py new --stage shinto_life のとき、セーブ雛形.yaml に重ねる値
+campaign:
+  title: 新都・街の人（仮名）
+  scene: 主人公を作る
+pc:
+  name: 未定
+  profile:
+    仕事: 未定
+    住まいと職場: 未定
+    人柄と見た目: 未定
+    新都にいる理由: 未定

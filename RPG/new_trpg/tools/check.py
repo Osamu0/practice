@@ -8,7 +8,8 @@
 見ること:
   1. .yaml / .yml / .json がすべて読めるか
   2. saves/*.yaml がセーブのスキーマに合い、stage の舞台があるか
-  3. 舞台/<id>/ に 舞台.md があるか（_ で始まる雛形は除く）
+  3. 舞台/<id>/ に 舞台.md があるか（_ で始まる雛形は除く）。先頭の YAML の id がフォルダ名と同じか。
+     ほかの舞台の地図を使う（世界: <舞台 id>）なら、その舞台に 世界/都市.yaml があるか
   4. 舞台/<id>/キャラ/*.md の先頭の YAML（--- で囲む）に id・名前・年齢があり、年齢が18以上か。
      id が舞台の中で重複していないか
   5. 舞台/<id>/世界/都市.yaml があれば、その検査と、地図が最新か
@@ -85,6 +86,25 @@ def check_city(stage: Path, ng) -> None:
         ng(svg, "map", "地図が都市.yaml と合っていません。tools/map.py を実行してください")
 
 
+def check_stage_entry(stage: Path, ng) -> None:
+    entry = stage / "舞台.md"
+    if not entry.is_file():
+        ng(stage, "stage", "舞台.md がありません（舞台/_雛形/舞台.md を写して作る）")
+        return
+    m = FRONT.match(entry.read_text(encoding="utf-8"))
+    try:
+        meta = (yaml.safe_load(m.group(1)) or {}) if m else {}
+    except yaml.YAMLError:
+        meta = {}
+    if meta.get("id") != stage.name:
+        ng(entry, "stage", f"先頭の YAML の id をフォルダ名 {stage.name!r} にしてください（今: {meta.get('id')!r}）")
+    world = meta.get("世界")
+    if world is not None:
+        import map as citymap  # noqa: PLC0415
+        if not citymap.city_path(stage.parent / str(world)).is_file():
+            ng(entry, "stage", f"世界: {world!r} の舞台に 世界/都市.yaml がありません")
+
+
 def check(root: Path = ROOT) -> list[dict]:
     problems: list[dict] = []
 
@@ -116,8 +136,7 @@ def check(root: Path = ROOT) -> list[dict]:
                 ng(p, "save", f"stage {stage!r} という舞台がありません（舞台/{stage}/）")
 
     for stage in stages:
-        if not (stage / "舞台.md").is_file():
-            ng(stage, "stage", "舞台.md がありません（舞台/_雛形/舞台.md を写して作る）")
+        check_stage_entry(stage, ng)
         check_characters(stage / "キャラ", ng)
         check_city(stage, ng)
 

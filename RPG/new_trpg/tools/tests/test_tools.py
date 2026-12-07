@@ -108,7 +108,7 @@ def test_project_passes():
 def test_check_finds_problems(tmp_path):
     chars = tmp_path / "舞台" / "town" / "キャラ"
     chars.mkdir(parents=True)
-    (tmp_path / "舞台" / "town" / "舞台.md").write_text("# town\n", encoding="utf-8")
+    (tmp_path / "舞台" / "town" / "舞台.md").write_text("---\nid: town\n---\n# town\n", encoding="utf-8")
     (chars / "a.md").write_text("---\nid: a\n名前: A\n年齢: 17\n---\n本文\n", encoding="utf-8")
     (chars / "b.md").write_text("---\nid: a\n名前: B\n---\n", encoding="utf-8")
     (tmp_path / "x.md").write_text("[ない](なし.md) [外](https://example.com)\n", encoding="utf-8")
@@ -133,9 +133,26 @@ def test_same_character_id_in_two_stages_is_ok(tmp_path):
     for s in ("one", "two"):
         d = tmp_path / "舞台" / s
         (d / "キャラ").mkdir(parents=True)
-        (d / "舞台.md").write_text("# x\n", encoding="utf-8")
+        (d / "舞台.md").write_text(f"---\nid: {s}\n---\n# x\n", encoding="utf-8")
         (d / "キャラ" / "a.md").write_text("---\nid: a\n名前: A\n年齢: 20\n---\n", encoding="utf-8")
     assert check.check(tmp_path) == []
+
+
+def test_check_stage_entry(tmp_path):
+    stages = tmp_path / "舞台"
+    (stages / "city" / "世界").mkdir(parents=True)
+    (stages / "city" / "舞台.md").write_text("---\nid: city\n---\n", encoding="utf-8")
+    (stages / "city" / "世界" / "都市.yaml").write_text("都市: {名前: x, ひとこと: y}\n地区: []\n", encoding="utf-8")
+    import map as citymap  # noqa: PLC0415
+    city = citymap.load(stages / "city" / "世界" / "都市.yaml")
+    (stages / "city" / "世界" / "地図.svg").write_text(citymap.render(city), encoding="utf-8")
+    (stages / "reuse").mkdir()
+    (stages / "reuse" / "舞台.md").write_text("---\nid: reuse\n世界: city\n---\n", encoding="utf-8")
+    assert check.check(tmp_path) == []
+    (stages / "reuse" / "舞台.md").write_text("---\nid: wrong\n世界: nowhere\n---\n", encoding="utf-8")
+    messages = [x["message"] for x in check.check(tmp_path)]
+    assert len(messages) == 2
+    assert any("wrong" in m for m in messages) and any("nowhere" in m for m in messages)
 
 
 # --- map --------------------------------------------------------------------
