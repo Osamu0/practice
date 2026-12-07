@@ -10,6 +10,7 @@ pc:
   name: 未定
   age: 20
   stats: {}
+now: ""  # 今の状態。毎ターン上書き（ルール/コア.md の 4）
 characters: []
 flags: {}
 log: []
