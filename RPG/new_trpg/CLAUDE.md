@@ -18,12 +18,12 @@
 | `文体/` | 地の文・台詞・成人向け場面の書き方 | GM が毎回読む |
 | `schemas/` | セーブの形（JSON Schema） | ツール |
 | `saves/` | プレイ中のセーブと、その世代（`_history/`） | GM |
-| `tools/` | ダイス、セーブ、検査とそのテスト | GM と作る人 |
+| `tools/` | セーブ、地図、検査とそのテスト | GM と作る人 |
 
 ## 決め
 
 - 登場する人物はすべて18歳以上。キャラファイルとセーブの年齢は検査で18以上かを確かめる。
-- GM は出目を自分で作らない。判定は必ず `tools/dice.py` で振る。
+- ダイスや判定は使わない。展開は人物の意志とプレイヤーの行動と、その場の流れで決める（`ルール/コア.md`）。
 - 決めたことは `設計/決定台帳.md` に1行で残す。ルールの本文と台帳がぶつかったら、新しいほうに揃える。
 - 同じことを2か所に書かない。書くときは片方からもう片方へリンクする。
 - コマンドはリポジトリの一番上で実行する。
@@ -37,8 +37,6 @@ python3 RPG/new_trpg/tools/check.py
 python3 -m pytest RPG/new_trpg/tools/tests -q
 # 地図（舞台の 世界/都市.yaml を直したら毎回。舞台 id を付けるとその舞台だけ）
 python3 RPG/new_trpg/tools/map.py
-# ダイス（--log で記録を残す）
-python3 RPG/new_trpg/tools/dice.py 2d6+1 --log RPG/new_trpg/saves/main.dice.jsonl --note "何の判定か"
 # セーブ
 python3 RPG/new_trpg/tools/save.py new main --stage shinto
 python3 RPG/new_trpg/tools/save.py commit main

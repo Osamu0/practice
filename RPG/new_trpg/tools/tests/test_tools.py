@@ -1,5 +1,4 @@
 """ツールのテスト。リポジトリの一番上で: python3 -m pytest RPG/new_trpg/tools/tests -q"""
-import random
 import shutil
 import sys
 from pathlib import Path
@@ -11,47 +10,7 @@ TOOLS = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TOOLS))
 
 import check  # noqa: E402
-import dice  # noqa: E402
 import save  # noqa: E402
-
-
-# --- dice -------------------------------------------------------------------
-
-def test_roll_is_reproducible_with_seed():
-    a = dice.roll("3d6+2", random.Random(1))
-    b = dice.roll("3d6+2", random.Random(1))
-    assert a == b
-    assert a["total"] == sum(a["parts"][0]["results"]) + 2
-
-
-@pytest.mark.parametrize("expr", ["2d6", "d20", "1d100-5", "2d6+1d4-2", "d66"])
-def test_roll_ranges(expr):
-    rng = random.Random(0)
-    for _ in range(300):
-        r = dice.roll(expr, rng)
-        for part in r["parts"]:
-            if "results" in part:
-                faces = 6 if part["term"] == "d66" else int(part["term"].split("d")[1])
-                assert all(1 <= x <= faces for x in part["results"])
-
-
-def test_d66_value():
-    r = dice.roll("d66", random.Random(3))
-    tens, ones = r["parts"][0]["results"]
-    assert r["total"] == tens * 10 + ones
-
-
-@pytest.mark.parametrize("bad", ["", "2x6", "2d6 3", "0d6", "1d1", "2d6+", "abc"])
-def test_roll_rejects_bad_expr(bad):
-    with pytest.raises(dice.DiceError):
-        dice.roll(bad, random.Random(0))
-
-
-def test_dice_log(tmp_path):
-    log = tmp_path / "x.dice.jsonl"
-    assert dice.main(["1d6", "--seed", "5", "--log", str(log), "--note", "テスト"]) == 0
-    assert dice.main(["1d6", "--seed", "5", "--log", str(log)]) == 0
-    assert len(log.read_text(encoding="utf-8").splitlines()) == 2
 
 
 # --- save -------------------------------------------------------------------

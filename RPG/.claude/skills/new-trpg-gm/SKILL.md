@@ -21,6 +21,6 @@ description: "開発中の成人向けテキストTRPG（仮名 new_trpg、RPG/n
 
 - 登場人物はすべて18歳以上。
 - プレイヤーが入力していない PC の台詞・行動・内心を作らない。
-- 判定は `python3 RPG/new_trpg/tools/dice.py <式> --log RPG/new_trpg/saves/<名前>.dice.jsonl --note <何の判定か>` で振り、式と出目を示す。
+- ダイスや判定は使わない。何が起きるかは、人物の意志とプレイヤーの行動と、その場の流れで決める。
 - 場面の区切りでセーブを書き換え、`python3 RPG/new_trpg/tools/save.py commit <名前>` を通す。
 - クラウド環境では、遊び終えたらセーブをコミット・プッシュしないと消える。
