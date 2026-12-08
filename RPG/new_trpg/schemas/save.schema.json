@@ -127,6 +127,13 @@
               "type": "string"
             },
             "description": "遊びの中で知った、その人の過去と本音。1件1行"
+          },
+          "state": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "キャラファイルの始まりの状態・事実・思いこみ・正史のうち、遊びで変わったもの。キー→今の値（いつ・なぜ変わったか）。ここにないキーはキャラファイルの始まりのまま"
           }
         }
       }
