@@ -113,6 +113,20 @@
               "type": "string"
             },
             "description": "二人のあいだであったこと。1件1行"
+          },
+          "standing": {
+            "enum": [
+              "sub",
+              "core"
+            ],
+            "description": "関わり方で決まる位置。舞台が使うときだけ（shinto_life）"
+          },
+          "revealed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "遊びの中で知った、その人の過去と本音。1件1行"
           }
         }
       }
